@@ -20,7 +20,7 @@ if %ERRORLEVEL% neq 0 (
     exit /b %ERRORLEVEL%
 )
 
-echo [2/3] Starting BalanceVault cluster (PostgreSQL, Redis, Backend, Frontend)...
+echo [2/3] Starting BalanceVault cluster (PostgreSQL, Backend, Frontend)...
 docker compose up -d
 
 echo [3/3] Waiting for deployment healthchecks...
@@ -33,9 +33,7 @@ echo   - Backend REST API:  http://localhost:8080/api
 echo   - System Health:     http://localhost:8080/api/health
 echo   - Spring Actuator:   http://localhost:8080/actuator/health
 echo   - PostgreSQL DB:     localhost:5432 (db: balancevault)
-echo   - Redis Engine:      localhost:6379
 echo ==============================================================================
 echo To bootstrap the initial administrator:
 echo   Run bootstrap-admin.bat
 echo ==============================================================================
-
