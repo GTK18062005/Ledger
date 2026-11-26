@@ -6,14 +6,6 @@ spring:
     name: balancevault-engine
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:supabase}
-  data:
-    redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD:}
-      ssl:
-        enabled: ${REDIS_SSL:false}
-      timeout: 2000
 
 management:
   endpoints:
