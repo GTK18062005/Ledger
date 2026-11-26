@@ -1,7 +1,6 @@
 package com.ledgerline.controllers;
 
 import com.ledgerline.repositories.AccountRepository;
-import com.ledgerline.services.RateLimiterService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,11 +16,9 @@ import java.util.Map;
 public class HealthCheckController {
 
     private final AccountRepository accountRepository;
-    private final RateLimiterService rateLimiterService;
 
-    public HealthCheckController(AccountRepository accountRepository, RateLimiterService rateLimiterService) {
+    public HealthCheckController(AccountRepository accountRepository) {
         this.accountRepository = accountRepository;
-        this.rateLimiterService = rateLimiterService;
     }
 
     @GetMapping
@@ -49,12 +46,9 @@ public class HealthCheckController {
             health.put("databaseError", e.getMessage());
         }
 
-        boolean redisOk = rateLimiterService.isRedisConnected();
-
         health.put("database", dbOk ? "CONNECTED" : "DOWN");
         health.put("doubleEntryIntegrity", integrityOk ? "CONSERVED_ZERO_SUM" : "VIOLATION_DETECTED");
         health.put("netSystemBalance", netBalanceStr);
-        health.put("redisRateLimiter", redisOk ? "CONNECTED" : "IN_MEMORY_FALLBACK");
         health.put("status", (dbOk && integrityOk) ? "UP" : "DOWN");
 
         if (dbOk && integrityOk) {
