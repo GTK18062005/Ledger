@@ -14,8 +14,7 @@ public class RateLimiterTests {
 
     @BeforeEach
     public void setup() {
-        // Test in-memory fallback engine directly without requiring external Redis dependency
-        rateLimiterService = new RateLimiterService(null);
+        rateLimiterService = new RateLimiterService();
     }
 
     @Test
@@ -70,4 +69,3 @@ public class RateLimiterTests {
         assertTrue(rateLimiterService.tryAcquire("AUTH", clientA, limit).isAllowed());
     }
 }
-
